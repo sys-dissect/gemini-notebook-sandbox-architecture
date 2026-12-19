@@ -1,5 +1,13 @@
 # Gemini Notebook Systems Architecture: Empirical Sandbox Dissection
 
+> Part of the sys-dissect empirical sandbox series by Onkar Badve. Comparison matrix and sibling teardowns: [github.com/sys-dissect](https://github.com/sys-dissect). Siblings: [Meta Muse](https://github.com/sys-dissect/meta-muse-sandbox-architecture), [Gemini Spark](https://github.com/sys-dissect/gemini-spark-sandbox-architecture), [Google Jules](https://github.com/sys-dissect/google-jules-sandbox-architecture).
+
+| Runtime | Isolation | CPU / RAM | Kernel | Egress | Persistence | Measured |
+|---|---|---|---|---|---|---|
+| gVisor Sentry | syscall emulation, CapEff 0, Yama ptrace_scope 1 | 8 vCPU, 8 GiB | Linux 4.19 ABI emulated (Debian 12 guest) | air-gap, ENETUNREACH | 9P Gofer workspace, ephemeral overlay root | 2026-11 |
+
+
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](#reproducing-the-measurements)
 
 > Google engineered the agent workbench. We audited the syscalls, orchestrator binaries, and virtualization cage.
@@ -246,3 +254,14 @@ All measurements and logs in this study were performed via non-invasive, in-situ
 ## License & Attribution
 
 Published by [sys-dissect](https://github.com/sys-dissect). Released under the MIT License.
+
+## Cite this
+
+```bibtex
+@misc{badve2026gemini-notebook,
+  author = {Badve, Onkar (sys-dissect)},
+  title  = {Gemini Notebook (NotebookLM) sandbox architecture},
+  year   = {2026},
+  url    = {https://github.com/sys-dissect/gemini-notebook-sandbox-architecture}
+}
+```
